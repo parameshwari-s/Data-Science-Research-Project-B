@@ -549,7 +549,6 @@ compute_elo_surface <- function(df, K = 32, base_rating = 1500) {
   df
 }
 
-# BUG FIX: guard against empty test subset
 evaluate_elo <- function(df_elo, prob_col = "elo_p_win", test_year = 2019) {
   test <- df_elo[df_elo$year == test_year, ]
   if (nrow(test) == 0) {
@@ -595,7 +594,6 @@ cat(sprintf("Surface Elo   | ATP acc=%.3f  WTA acc=%.3f\n",
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  FUTURE WORK 4: ELO-XGBOOST HYBRID
-#  BUG FIX: ensure surface column is character before join (WTA issue)
 # ─────────────────────────────────────────────────────────────────────────────
 run_elo_hybrid <- function(df_raw, elo_df, tour_name) {
   cat("\n====", tour_name, "Elo-XGBoost Hybrid ====\n")
@@ -777,7 +775,6 @@ cat("\nWTA surface results:\n"); print(wta_surf_res)
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  FULL RESULTS SUMMARY
-#  BUG FIX: use safe_acc() so a NULL result doesn't break the data.frame
 # ─────────────────────────────────────────────────────────────────────────────
 safe_acc <- function(x) {
   if (is.null(x)) return(NA_real_)
